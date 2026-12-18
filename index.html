@@ -309,40 +309,37 @@
 
         <div class="authors">
             <div class="author">
-                Author Names <br/>
-                <span class="mail">authors [at] university.edu</span><br/>
-                <span class="affiliation">University Name</span>
-            </div>
-            <!-- <div class="author">
-                Author Name 1 <br/>
-                <span class="mail">author1 [at] university.edu</span><br/>
-                <span class="affiliation">University Name</span>
+                Fabio Ferrero <br/>
+                <span class="affiliation">University of Turin</span>
             </div>
 
             <div class="author">
-                Author Name 2 <br/>
-                <span class="mail">author2 [at] university.edu</span><br/>
-                <span class="affiliation">University Name</span>
+                Angelo Geninatti Cossatin <br/>            
+                <span class="affiliation">University of Turin</span>
             </div>
 
             <div class="author">
-                Author Name 3 <br/>
-                <span class="mail">author3 [at] university.edu</span><br/>
-                <span class="affiliation">University Name</span>
+                Liliana Ardissono <br/>
+                <span class="affiliation">University of Turin</span>
             </div>
 
             <div class="author">
-                Author Name 4 <br/>
-                <span class="mail">author3 [at] university.edu</span><br/>
-                <span class="affiliation">University Name</span>
-            </div> -->
+                Noemi Mauro <br/>
+                <span class="affiliation">University of Turin</span>
+            </div>
         </div>
 
         <hr/>
 
         <div class="abstract">
             <p>
-                For personalized recommendation, conventional systems often underuse the knowledge embedded in items, relying mainly on explicit features and surface-level aspects extracted from descriptions and reviews. Yet item descriptions can convey far richer information. We introduce a novel LLM-driven augmentation framework that moves beyond surface-level item metadata by uncovering latent narrative structures embedded in textual descriptions. The framework extracts latent aspects representing narrative patterns, and their concrete manifestations, capturing implicit semantic, affective, and experiential signals that are not directly observable from conventional item features. These signals are then transformed into semantic embeddings and injected into hybrid recommender architectures. Evaluated on MovieLens 1M (6,040 users and 2,209 movies) and DBbook (6,179 users and 4,217 books) across nine state-of-the-art recommendation algorithms, latent aspect augmentation yields consistent, statistically significant accuracy gains on most of the algorithms. DRAGON achieves up to +33.4% nDCG and +32.3% Recall; PGL improves by over +14% across all accuracy metrics. The concrete manifestations of these aspects produce the strongest gains among the different types of latent content we consider. Improvements also extend to recommendation novelty (EPC), while diversity results vary by model. Simpler models, such as VBPR, show limited sensitivity to this additional information. Overall, our findings show that latent narrative structures in item metadata constitute a rich and underexplored source of recommendation signal, particularly for advanced hybrid recommender systems.
+                For personalized recommendation, conventional systems underuse the knowledge embedded in items, 
+                relying mainly on explicit features and surface-level information extracted from descriptions and reviews. Yet item descriptions can convey far richer content, especially in narrative domains such as movies and books, where plots convey unstated information that has great potential to impact user preferences. To fully exploit this additional content, we introduce a novel LLM-driven augmentation framework that uncovers latent narrative structures embedded in textual descriptions.
+                Our framework extracts hidden aspects representing narrative patterns and their concrete manifestations, capturing implicit semantic, affective, and experiential signals that a surface analysis of items' metadata does not reveal. 
+                These signals are then transformed into semantic embeddings and injected into hybrid recommender architectures. 
+                We evaluate our approach on MovieLens 1M (6,040 users and 2,209 movies) and DBbook (6,179 users and 4,217 books) across nine recommendation algorithms. Latent aspect augmentation yields consistent, statistically significant accuracy gains on most recommenders. Among recent state-of-the-art recommenders, DRAGON gains up to +32.3% in Recall, SMORE up to +6.9% in nDCG, and PGL up to +8.3% in Precision.
+                The concrete manifestations of these aspects produce the strongest gains among the different types of latent content we consider. Improvements also extend to recommendation novelty (EPC), while diversity results vary by model. Simpler models, such as VBPR, show limited sensitivity to this additional information.
+                Overall, our findings show that latent narrative structures in item metadata constitute a rich recommendation signal, particularly for advanced hybrid recommender systems.
             </p>
         </div>
 
