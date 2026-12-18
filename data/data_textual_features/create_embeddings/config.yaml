@@ -1,0 +1,22 @@
+# Paths to data files
+paths:
+  # ==== MOVIES ====
+  movie:
+    plots: '../extractions_and_plots_MOVIES/plots'  # Directory with plot text files (one per movie)
+    extractions: '../extractions_and_plots_MOVIES/out_movie_ALL/qwen3:30b-a3b/out_all.csv'  # CSV with aspects/manifestations
+    item_ids: '../extractions_and_plots_MOVIES/out_movie_ALL/movie_id_ALL_MOVIES.csv'  # CSV with movie IDs and genres
+    item_identifier: 'imdbId'
+    output_dir: '../embeddings_output_ml1m_AAA'
+  # ==== BOOK ====
+  book:    
+    plots: '../extractions_and_plots_BOOKS/plots'  # Directory with plot text files (one per book)
+    extractions: '../extractions_and_plots_BOOKS/out_book_ALL/qwen3:30b-a3b/out_all.csv'  # CSV with aspects/manifestations
+    item_ids: '../extractions_and_plots_BOOKS/out_book_ALL/book_id_ALL_BOOKS.csv'  # CSV with book IDs and genres
+    item_identifier: 'item_id'
+    output_dir: '../embeddings_output_dbbook_AAA'
+
+# Embedding model to use
+embedding_model: 'nomic-ai/nomic-embed-text-v1.5'
+
+# Batch size for processing
+batch_size: 1

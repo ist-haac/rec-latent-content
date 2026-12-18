@@ -1,0 +1,13 @@
+# Common Features
+USER_ID_FIELD: userID
+ITEM_ID_FIELD: itemID
+#RATING_FIELD: rating
+TIME_FIELD: timestamp
+
+filter_out_cod_start_users: True
+
+data_path: '../data_ml1m/'
+inter_file_name: 'processed_movielens_1m_fold_0.inter'
+user_graph_dict_file: 'ml1m_user_graph_dict_fold_0.npy'
+
+field_separator: "\t"

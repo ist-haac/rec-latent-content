@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Latent Narrative Signals in Recommender Systems - Experimental Results</title>
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css?family=Zilla+Slab|Roboto+Slab|Fira+Sans" rel="stylesheet">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
+
+    <style>
+        * {
+            font-family: 'Zilla Slab', Calibri, Arial;
+        }
+
+        body {
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .mainbox {
+            display: inline-block;
+            /* width: 1400px; */
+            width: 90%;
+            text-align: center;
+            background-color: white;
+            padding: 30px;
+            margin: 20px auto;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #0c5460;
+            margin-bottom: 10px;
+        }
+
+        .subtext {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .italic {
+            font-style: italic;
+        }
+
+        hr {
+            border-color: #0c5460;
+            margin: 25px 0;
+        }
+
+        .authors {
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        .author {
+            display: inline-block;
+            margin-right: 60px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .author:last-child {
+            margin-right: 0px;
+        }
+
+        .mail {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .abstract {
+            width: 95%;
+            margin: 20px auto;
+            text-align: left;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .nav-tabs {
+            text-align: center;
+            border-bottom: 2px solid #0c5460;
+        }
+
+        .nav-tabs > li {
+            float: none;
+            display: inline-block;
+        }
+
+        .nav-tabs > li > a {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .nav-tabs > li > a:hover {
+            color: #0c5460;
+            background-color: #f8f9fa;
+        }
+
+        .nav-tabs > li.active > a,
+        .nav-tabs > li.active > a:hover,
+        .nav-tabs > li.active > a:focus {
+            color: #0c5460;
+            background-color: #e7f1f2;
+            border-color: #0c5460 #0c5460 #fff;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            margin-top: 20px;
+        }
+
+        table, table th, table td {
+            font-family: 'Fira Sans', sans-serif !important;
+        }
+
+        table {
+            width: 100%;
+            text-align: center;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        table th {
+            background-color: #e7f1f2;
+            color: #0c5460;
+            padding: 10px 5px;
+            border: 1px solid #555;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        table td {
+            padding: 8px 5px;
+            border: 1px solid #ddd;
+        }
+
+        .dataset-header {
+            background-color: #e7f1f2 !important;
+            color: #0c5460 !important;
+            font-size: 14px;
+        }
+
+        .metric-type-header {
+            background-color: #e7f1f2 !important;
+            color: #0c5460 !important;
+            font-size: 13px;
+        }
+
+        .model-col {
+            background-color: #e9ecef;
+            font-weight: bold;
+            text-align: center;
+            min-width: 100px;
+            font-size: 16px;
+        }
+
+        .model-row-first {
+            border-top: 3px double #555 !important;
+        }
+
+        .model-row-last {
+            border-bottom: 3px double #555 !important;
+        }
+
+        .group-separator {
+            border-bottom: 2px solid #555 !important;
+        }
+
+        .config-col {
+            background-color: #f8f9fa;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .best-ml1m {
+            background-color: #cce5ff;
+            font-weight: bold;
+        }
+
+        .best-dbbook {
+            background-color: #ffe6cc;
+            font-weight: bold;
+        }
+
+        .es-ci-row {
+            font-size: 11px;
+            color: #666;
+            background-color: #f9f9f9;
+        }
+
+        .star {
+            color: #000;
+            font-size: 11px;
+        }
+
+        .legend {
+            text-align: left;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .legend-item {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        .legend-box {
+            display: inline-block;
+            width: 20px;
+            height: 12px;
+            margin-right: 5px;
+            vertical-align: middle;
+            border: 1px solid #999;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        .table-wrapper {
+            border: 2px solid #0c5460;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-img {
+            display: block;
+            width: 100%;
+            max-width: 1600px; /* CSS width the tables are rendered at */
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .info-banner {
+            background-color: #e7f1f2;
+            border-left: 4px solid #0c5460;
+            color: #0c5460;
+            padding: 15px;
+            margin: 20px auto;
+            border-radius: 4px;
+            /* max-width: 1200px; */
+            width: 95%;
+            text-align: left;
+        }
+    </style>
+
+    <script>
+        // const modelGroups = {
+        //     'VBPR': 1, 'MMGCN': 2, 'SLMRec': 2,
+        //     'LATTICE': 3, 'FREEDOM': 3, 'DRAGON': 4, 'PGL': 4
+        // };
+
+        // Tables (hypotheses and Borda counts) are pre-rendered as SVG by result_analysis/make_table_images.py
+        function loadHypothesis(hp, k) {
+            const container = document.getElementById(`results-${hp}-${k}`);
+            const src = `docs/table_${hp}_top${k}.svg`;
+            container.innerHTML = `<div class="table-wrapper">` +
+                `<a href="${src}" target="_blank"><img class="table-img" src="${src}" alt="${hp.toUpperCase()} results, Top@${k}"></a>` +
+                `</div>`;
+        }
+
+        function loadBorda(k) {
+            const src = `docs/borda_top${k}.svg`;
+            document.getElementById(`borda-${k}`).innerHTML = `<div class="table-wrapper">` +
+                `<a href="${src}" target="_blank"><img class="table-img" src="${src}" alt="Borda counts, Top@${k}"></a>` +
+                `</div>`;
+        }
+
+        $(document).ready(function() {
+            // Load ALL tables at once when page loads
+            const hypotheses = ['h1', 'h2', 'h3', 'h4'];
+            const cutoffs = [10, 20];
+
+            // Load all hypothesis tables
+            hypotheses.forEach(hp => {
+                cutoffs.forEach(k => {
+                    loadHypothesis(hp, k);
+                });
+            });
+
+            // Load all borda tables
+            cutoffs.forEach(k => {
+                loadBorda(k);
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <div class="mainbox">
+        <h2>
+            <span>Enhancing Recommender Systems through LLM-based Item Representation Augmentation <br>with Latent Narrative Signals</span><br>
+            <span class="subtext">Experimental Results and Statistical Analysis</span><br>
+        </h2>
+
+        <hr/>
+
+        <div class="authors">
+            <div class="author">
+                Author Names <br/>
+                <span class="mail">authors [at] university.edu</span><br/>
+                <span class="affiliation">University Name</span>
+            </div>
+            <!-- <div class="author">
+                Author Name 1 <br/>
+                <span class="mail">author1 [at] university.edu</span><br/>
+                <span class="affiliation">University Name</span>
+            </div>
+
+            <div class="author">
+                Author Name 2 <br/>
+                <span class="mail">author2 [at] university.edu</span><br/>
+                <span class="affiliation">University Name</span>
+            </div>
+
+            <div class="author">
+                Author Name 3 <br/>
+                <span class="mail">author3 [at] university.edu</span><br/>
+                <span class="affiliation">University Name</span>
+            </div>
+
+            <div class="author">
+                Author Name 4 <br/>
+                <span class="mail">author3 [at] university.edu</span><br/>
+                <span class="affiliation">University Name</span>
+            </div> -->
+        </div>
+
+        <hr/>
+
+        <div class="abstract">
+            <p>
+                For personalized recommendation, conventional systems often underuse the knowledge embedded in items, relying mainly on explicit features and surface-level aspects extracted from descriptions and reviews. Yet item descriptions can convey far richer information. We introduce a novel LLM-driven augmentation framework that moves beyond surface-level item metadata by uncovering latent narrative structures embedded in textual descriptions. The framework extracts latent aspects representing narrative patterns, and their concrete manifestations, capturing implicit semantic, affective, and experiential signals that are not directly observable from conventional item features. These signals are then transformed into semantic embeddings and injected into hybrid recommender architectures. Evaluated on MovieLens 1M (6,040 users and 2,209 movies) and DBbook (6,179 users and 4,217 books) across nine state-of-the-art recommendation algorithms, latent aspect augmentation yields consistent, statistically significant accuracy gains on most of the algorithms. DRAGON achieves up to +33.4% nDCG and +32.3% Recall; PGL improves by over +14% across all accuracy metrics. The concrete manifestations of these aspects produce the strongest gains among the different types of latent content we consider. Improvements also extend to recommendation novelty (EPC), while diversity results vary by model. Simpler models, such as VBPR, show limited sensitivity to this additional information. Overall, our findings show that latent narrative structures in item metadata constitute a rich and underexplored source of recommendation signal, particularly for advanced hybrid recommender systems.
+            </p>
+        </div>
+
+        <hr/>
+
+        <div class="info-banner">
+            <strong>How to read the tables:</strong> Each hypothesis shows results at Top@10 and Top@20 cutoffs.
+            The best result between the baseline and its augmented counterpart is colored (blue for ML1MA, orange for DBOOK) and highlighted in bold.
+            ★ denotes statistical significance, (★★★) p < 0.001, (★★) p < 0.01, (★) p < 0.05. p-values are adjusted using the Bonferroni-Holm method.
+            For each augmented configuration, the effect size (Rank-Biserial Correlation) and the 95% Confidence Interval for the mean difference [lower, upper] are shown in the subsequent two rows, respectively.            
+            The Borda Count section aggregates rankings across all accuracy metrics to identify overall best configurations.
+        </div>
+
+        <div>
+            <h3 style="font-weight: bold">Results</h3>
+        </div>
+
+        <nav>
+            <ul class="nav nav-tabs">
+                <li class="active"><a data-toggle="tab" href="#h1-results">Hypothesis 1</a></li>
+                <li><a data-toggle="tab" href="#h2-results">Hypothesis 2</a></li>
+                <li><a data-toggle="tab" href="#h3-results">Hypothesis 3</a></li>
+                <li><a data-toggle="tab" href="#h4-results">Hypothesis 4</a></li>
+                <li><a data-toggle="tab" href="#borda-results">Borda Counts</a></li>
+                <li><a data-toggle="tab" href="#plots-results">Performace over Algorithms</a></li>
+                <li><a href="movie_plots.html?id=tt0083866">Sample Movie Plot</a></li>
+
+                <!-- <strong>Movie plot examples:</strong> <a href="movie_plots.html?id=tt0133093">The Matrix</a>,  <a href="movie_plots.html?id=tt0083866">E.T. the Extra-Terrestrial</a> -->
+                <!-- <li><a href="movie_plots.html">Movie Plots</a></li> -->
+            </ul>
+        </nav>        
+
+        <div class="tab-content">
+            <!-- Hypothesis 1 -->
+            <div id="h1-results" class="tab-pane fade in active">
+                <h3>Hypothesis 1</h3>
+                <p>H1: Improvement from Aspects Names</p>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#results-h1-10">Top@10</a></li>
+                    <li><a data-toggle="tab" href="#results-h1-20">Top@20</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="results-h1-10" class="tab-pane fade in active"></div>
+                    <div id="results-h1-20" class="tab-pane fade in"></div>
+                </div>
+            </div>
+
+            <!-- Hypothesis 2 -->
+            <div id="h2-results" class="tab-pane fade in">
+                <h3>Hypothesis 2</h3>
+                <p>H2: Improvement from Aspect Interpretations</p>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#results-h2-10">Top@10</a></li>
+                    <li><a data-toggle="tab" href="#results-h2-20">Top@20</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="results-h2-10" class="tab-pane fade in active"></div>
+                    <div id="results-h2-20" class="tab-pane fade in"></div>
+                </div>
+            </div>
+
+            <!-- Hypothesis 3 -->
+            <div id="h3-results" class="tab-pane fade in">
+                <h3>Hypothesis 3</h3>
+                <p>H3: Improvement from Aspect Manifestations</p>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#results-h3-10">Top@10</a></li>
+                    <li><a data-toggle="tab" href="#results-h3-20">Top@20</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="results-h3-10" class="tab-pane fade in active"></div>
+                    <div id="results-h3-20" class="tab-pane fade in"></div>
+                </div>
+            </div>
+
+            <!-- Hypothesis 4 -->
+            <div id="h4-results" class="tab-pane fade in">
+                <h3>Hypothesis 4</h3>
+                <p>H4: Improvement from Full Latent Content Augmentation</p>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#results-h4-10">Top@10</a></li>
+                    <li><a data-toggle="tab" href="#results-h4-20">Top@20</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="results-h4-10" class="tab-pane fade in active"></div>
+                    <div id="results-h4-20" class="tab-pane fade in"></div>
+                </div>
+            </div>
+
+            <!-- Borda Count -->
+            <div id="borda-results" class="tab-pane fade in">
+                <h3>Borda Count Rankings</h3>
+                <p>Aggregated rankings across all accuracy metrics top@k. For each model and eachaccuracy metric, the observed ranking 
+                    across configurations constitutes a vote. The following tables show the rankings that result from votes summed across both
+                     datasets (Overall) and single datasets.
+                </p>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#borda-10">Top@10</a></li>
+                    <li><a data-toggle="tab" href="#borda-20">Top@20</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="borda-10" class="tab-pane fade in active"></div>
+                    <div id="borda-20" class="tab-pane fade in"></div>
+                </div>
+            </div>
+
+            <!-- Plots -->
+            <div id="plots-results" class="tab-pane fade in">
+                <h3>Performance Plots</h3>
+                <p>Visual comparison of model performance across different configurations</p>
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#plots-10">Top@10</a></li>
+                    <li><a data-toggle="tab" href="#plots-20">Top@20</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div id="plots-10" class="tab-pane fade in active">
+                        <h4>Evaluation results at cutoff k = 10 for VBPR, MMGCN, SLMRec and LATTICE on ML1MA and DBbook. Shapes denote the type of latent content integrated into a baseline 
+                            (i.e., square for Aspect Name; circle for Aspect Interpretation; rhombus for Aspect Manifestations). 
+                            Each color denotes a selected baseline. Color is propagated to the augmentation of the baseline with different types of latent content. 
+                            Each baseline and its augmentations are displayed within a single column of the metric.
+                        </h4>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <img src="docs/plot_models_group1_top10.svg" style="width: 100%; max-width: 1200px;" alt="Group 1 Models Top@10">
+                        </div>                        
+                        <h4>Evaluation results at cutoff k = 10 for FREEDOM, DRAGON SMORE, PGL and MSCA on ML1MA and DBbook. Shapes denote the type of latent content integrated into a baseline 
+                            (i.e., square for Aspect Name; circle for Aspect Interpretation; rhombus for Aspect Manifestations). 
+                            Each color denotes a selected baseline. Color is propagated to the augmentation of the baseline with different types of latent content. 
+                            Each baseline and its augmentations are displayed within a single column of the metric.
+                        </h4>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <img src="docs/plot_models_group2_top10.svg" style="width: 100%; max-width: 1200px;" alt="Group 2 Models Top@10">
+                        </div>
+                    </div>
+                    <div id="plots-20" class="tab-pane fade in">
+                        <h4>Evaluation results at cutoff k = 20 for VBPR, MMGCN, SLMRec and LATTICE on ML1MA and DBbook. Shapes denote the type of latent content integrated into a baseline 
+                            (i.e., square for Aspect Name; circle for Aspect Interpretation; rhombus for Aspect Manifestations). 
+                            Each color denotes a selected baseline. Color is propagated to the augmentation of the baseline with different types of latent content. 
+                            Each baseline and its augmentations are displayed within a single column of the metric.
+                        </h4>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <img src="docs/plot_models_group1_top20.svg" style="width: 100%; max-width: 1200px;" alt="Group 1 Models Top@20">
+                        </div>
+                        <h4>Evaluation results at cutoff k = 20 for FREEDOM, DRAGON SMORE, PGL and MSCA on ML1MA and DBbook. Shapes denote the type of latent content integrated into a baseline 
+                            (i.e., square for Aspect Name; circle for Aspect Interpretation; rhombus for Aspect Manifestations). 
+                            Each color denotes a selected baseline. Color is propagated to the augmentation of the baseline with different types of latent content. 
+                            Each baseline and its augmentations are displayed within a single column of the metric.
+                        </h4>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <img src="docs/plot_models_group2_top20.svg" style="width: 100%; max-width: 1200px;" alt="Group 2 Models Top@20">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br/><br/>
+    </div>
+</body>
+</html>

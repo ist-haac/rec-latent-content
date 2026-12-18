@@ -1,0 +1,38 @@
+# General
+gpu_id: 0
+use_gpu: True
+seed: 1996
+
+# Multi-modal raw features
+# data_path: '../data/'
+inter_splitting_label: 'x_label'
+filter_out_cod_start_users: True
+is_multimodal_model: True
+
+checkpoint_dir: 'saved'
+
+weight_decay: 0.0
+req_training: True
+
+# Training settings
+epochs: 200
+stopping_step: 20
+train_batch_size: [1024, 2048]
+learner: adam
+learning_rate_scheduler: [1.0, 50]
+eval_step: 1
+
+training_neg_sample_num: 1
+use_neg_sampling: True
+use_full_sampling: False
+NEG_PREFIX: neg__
+
+# Evaluation settings
+metrics: ["Recall", "NDCG", "Precision"]
+topk: [10, 20]
+valid_metric: 'Recall@20'
+eval_batch_size: 4096
+
+#### End-to-end
+use_raw_features: False
+end2end: False

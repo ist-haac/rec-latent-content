@@ -1,0 +1,13 @@
+# Common Features
+USER_ID_FIELD: userID
+ITEM_ID_FIELD: itemID
+#RATING_FIELD: rating
+TIME_FIELD: timestamp
+
+filter_out_cod_start_users: True
+
+data_path: '../data_dbbook/'
+inter_file_name: 'processed_dbbook_fold_3.inter'
+user_graph_dict_file: 'user_graph_dict_fold_3.npy'
+
+field_separator: "\t"

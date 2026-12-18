@@ -1,0 +1,12 @@
+# ============================
+# MMRrec model config
+# ============================
+
+# Once you run run.py
+# e.g., python run.py --model [MODEL] --dataset [DATASET]
+
+# the configuration files will be saved directly to this directory in the following format:
+
+# processed_[DATASET]_fold_[k]_[MODEL]_[config].yaml
+
+# where [config] is the configuration of the side feature being used (e.g., 'plot' or 'plot+manifestation')
